@@ -1,8 +1,8 @@
 import numpy as np
 import matplotlib.pyplot as plt
 
-H = np.array([[10.0, 3.0], [3.0, 4.0]])
-b = np.array([4.0, 1.0])  # grad J = H w + b, где w = [x,u]
+H = np.array([[4.0, 6.0], [6.0, 10.0]])
+b = np.array([5.0, 8.0])  # grad J = H w + b, где w = [x,u]
 w_star = np.linalg.solve(H, -b)  # аналитический минимум
 
 
@@ -12,7 +12,7 @@ def grad(w: np.ndarray) -> np.ndarray:
 
 def value(w: np.ndarray) -> float:
     # J(w) = 0.5 w^T H w + b^T w - 5 (эквивалентно исходной функции с точностью до константы)
-    return 0.5 * w @ (H @ w) + b @ w - 5.0
+    return 0.5 * w @ (H @ w) + b @ w - 15.0
 
 
 def run_gd(gamma: float, steps: int = 40) -> np.ndarray:
